@@ -1,7 +1,7 @@
 import CategoryCard from './CategoryCard'
 import { BLOCK_SIZE } from '../utils/categories'
 
-export default function HomeScreen({ categories, allQuestions, onStartRandom, onSelectCategory, getCategoryStats, streak, dark }) {
+export default function HomeScreen({ categories, allQuestions, onStartRandom, onSelectCategory, getCategoryStats, dark }) {
   const totalQuestions = allQuestions.length
   const totalCategories = categories.length
 
@@ -60,13 +60,10 @@ export default function HomeScreen({ categories, allQuestions, onStartRandom, on
         </div>
       </div>
 
-      {/* Footer streak */}
-      {streak > 0 && (
-        <div className="flex items-center justify-center gap-2 text-sm text-amber-500 font-medium pt-2 pb-4 animate-fade-in">
-          <span className="text-xl">🔥</span>
-          <span>{streak} {streak === 1 ? 'día' : 'días'} de racha consecutiva</span>
-        </div>
-      )}
+      {/* Footer */}
+      <div className="flex items-center justify-center pt-2 pb-4">
+        <span className="text-xs text-gray-300 dark:text-gray-600">por Matías Pincetti</span>
+      </div>
     </div>
   )
 }
