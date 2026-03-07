@@ -4,11 +4,12 @@ import ErrorReportModal from './ErrorReportModal'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 
-export default function QuizScreen({ questions, onFinish, markAnswered, playCorrect, playWrong, playClick, dark }) {
+export default function QuizScreen({ questions, onFinish, onExit, markAnswered, playCorrect, playWrong, playClick, dark }) {
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState(null)
   const [reportedIds, setReportedIds] = useState(new Set())
   const [showReport, setShowReport] = useState(false)
+  const [showExitConfirm, setShowExitConfirm] = useState(false)
   const [results, setResults] = useState([])
   const [shakeAnswer, setShakeAnswer] = useState(null)
 
@@ -85,12 +86,54 @@ export default function QuizScreen({ questions, onFinish, markAnswered, playCorr
         />
       )}
 
+      {/* Exit confirmation dialog */}
+      {showExitConfirm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
+          onClick={(e) => e.target === e.currentTarget && setShowExitConfirm(false)}
+        >
+          <div className="w-full max-w-sm bg-white dark:bg-dark-card rounded-2xl shadow-2xl p-6 space-y-4 animate-bounce-in">
+            <div className="flex items-center gap-3">
+              <span className="material-symbols-rounded text-amber-500">warning</span>
+              <h2 className="font-semibold text-gray-900 dark:text-dark-text">¿Salir del cuestionario?</h2>
+            </div>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Perderás el progreso actual de esta sesión.
+            </p>
+            <div className="flex gap-3 pt-1">
+              <button
+                onClick={() => setShowExitConfirm(false)}
+                className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-dark-border
+                  text-gray-600 dark:text-gray-400 font-medium hover:bg-gray-50 dark:hover:bg-dark-border transition-colors"
+              >
+                Cancelar
+              </button>
+              <button
+                onClick={onExit}
+                className="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-medium transition-colors active:scale-95"
+              >
+                Salir
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
         {/* Progress bar */}
         <div className="space-y-2">
           <div className="flex justify-between items-center text-sm font-medium text-gray-500 dark:text-gray-400">
-            <span>Pregunta {index + 1} de {questions.length}</span>
+            <button
+              onClick={() => setShowExitConfirm(true)}
+              className="flex items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+            >
+              <span className="material-symbols-rounded text-base">arrow_back</span>
+              <span>Salir</span>
+            </button>
             <span>{Math.round(((index) / questions.length) * 100)}%</span>
+          </div>
+          <div className="flex justify-center text-xs text-gray-400 dark:text-gray-500">
+            Pregunta {index + 1} de {questions.length}
           </div>
           <div className="h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
             <div

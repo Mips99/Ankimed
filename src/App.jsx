@@ -192,6 +192,7 @@ export default function App() {
         <QuizScreen
           questions={quizQuestions}
           onFinish={handleQuizFinish}
+          onExit={handleHome}
           markAnswered={markAnswered}
           playCorrect={playCorrect}
           playWrong={playWrong}
