@@ -76,6 +76,13 @@ export const CATEGORY_CONFIG = {
     darkBg: '#0D1A18',
     textColor: '#0D9488',
   },
+  'Reumatología': {
+    icon: 'rheumatology',
+    color: '#6366F1',
+    lightBg: '#EEF2FF',
+    darkBg: '#11101E',
+    textColor: '#6366F1',
+  },
 }
 
 const DEFAULT_CONFIG = {
